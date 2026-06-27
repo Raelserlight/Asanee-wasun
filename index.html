@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>อัสนี-วสันต์ | ตำนานร็อกอมตะ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700&family=Prompt:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background-image: url('aw.jpg');
+            background-size: cover;          
+            background-position: center;     
+            background-repeat: no-repeat;    
+            background-attachment: fixed;    
+            color: #f1f1f1;            
+            font-family: 'Prompt', sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Kanit', sans-serif;
+            font-weight: 700;
+        }
+
+        header { 
+            padding: 60px 50px; 
+            background: rgba(20, 20, 20, 0.9);
+            border-bottom: 4px solid #ffdd59;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.8);
+        }
+        h1 { color: #ffffff; font-size: 55px; margin: 0; text-shadow: 0px 0px 5px #fffed5; }
+
+        .content { 
+            padding: 30px; 
+            max-width: 900px; 
+            margin: auto; 
+            background: rgba(0,0,0,0.65);
+            border-radius: 15px; 
+            margin-top: 20px; 
+            margin-bottom: 40px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
+        }
+        
+        p { font-size: 16px; line-height: 1.7; color: #ddd; }
+
+        .btn-container { margin-top: 20px; }
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.5);
+            font-family: 'Kanit', sans-serif;
+            font-size: 18px;
+        }
+        .btn-yellow { background: #ffdd59; color: #000; }
+        .btn-red { background: #e62117; color: white; }
+        .btn:hover { filter: brightness(1.15); transform: translateY(-4px); }
+        .btn:active { transform: scale(0.96) translateY(0); }
+
+        .slideshow-container {
+            max-width: 800px;
+            height: 450px;
+            position: relative;
+            margin: 40px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+            border: 3px solid rgba(255,255,255,0.1);
+        }
+
+        .mySlides {
+            display: none;
+            height: 100%;
+        }
+
+        .mySlides img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .fade {
+            animation-name: fade;
+            animation-duration: 1.5s;
+        }
+
+        @keyframes fade {
+            from {opacity: .3} 
+            to {opacity: 1}
+        }
+
+        .album-list { list-style: none; padding: 0; margin-top: 30px; }
+        .album-list li { 
+            background: rgba(51, 51, 51, 0.85); 
+            margin: 12px; 
+            padding: 18px; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            transition: 0.3s; 
+            font-size: 17px;
+            border: 1px solid transparent;
+        }
+        .album-list li:hover { 
+            background: #555; 
+            color: #ffdd59; 
+            transform: scale(1.03); 
+            border-color: rgba(250, 221, 89, 0.3);
+        }
+
+        .music-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #ffdd59;
+            color: #000;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 26px;
+            cursor: pointer;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.8);
+            transition: 0.3s;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .music-btn:hover { transform: scale(1.08); }
+        .music-btn:active { transform: scale(0.9); }
+
+        .visualizer {
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+            height: 26px;
+            display: none;
+        }
+        .bar { width: 5px; height: 20%; background: #000; border-radius: 3px; }
+        .playing .visualizer { display: flex; }
+        .playing .bar { animation: wave 0.8s infinite ease-in-out; }
+        @keyframes wave {
+            0%, 100% { height: 20%; }
+            50% { height: 100%; }
+        }
+        .bar:nth-child(1) { animation-delay: 0.1s; }
+        .bar:nth-child(2) { animation-delay: 0.3s; }
+        .bar:nth-child(3) { animation-delay: 0.2s; }
+        .bar:nth-child(4) { animation-delay: 0.4s; }
+
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="guitar.mp3" type="audio/mpeg">
+    </audio>
+
+    <button class="music-btn" id="music-toggle" onclick="toggleMusic()" title="เปิด/ปิดเพลงคลอเบาๆ">
+        🎸
+        <div class="visualizer" id="viz">
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        </div>
+    </button>
+
+    <header>
+        <h1>อัสนี-วสันต์</h1>
+        <p style="font-size: 18px; color: #bbb; letter-spacing: 2px;">ตำนานวงร็อกอมตะตลอดกาลของไทย</p>
+    </header>
+
+    <div class="content">
+        <h2>ประวัติเฮียทั้ง 2 พอสังเขป</h2>
+        <p>อัสนี-วสันต์ เป็นวงดนตรีร็อกระดับตำนานของไทย ประกอบด้วยสองพี่น้อง ป้อม (อัสนี) และ โต๊ะ (วสันต์) โชติกุล โดดเด่นด้วยเนื้อเพลงที่ใช้ภาษาเข้าใจง่ายแต่กินใจ และสไตล์การเล่นกีตาร์อันเป็นเอกลักษณ์ พวกเขาสร้างผลงานเพลงฮิตมาอย่างยาวนานตั้งแต่ พ.ศ. 2529 จนถึงปัจจุบัน<br><br>
+        <strong>เส้นทางก่อนมาเป็น "อัสนี-วสันต์":</strong> ทั้งสองพี่น้องเกิดที่จังหวัดเลย คว้ารางวัลชนะเลิศการประกวดโฟล์กซองแห่งประเทศไทยเมื่อปี พ.ศ. 2517 แจ้งเกิดกับวง "อีสซึ่น" (Isn't) ก่อนแยกตัวมาสร้างประวัติศาสตร์ในฐานะดูโอ้ร็อกที่มียอดขายถล่มทลาย</p>
+
+        <div class="btn-container">
+            <a href="history.html" class="btn" style="border: 2px solid #ffdd59; color: #ffdd59; background: transparent;">อ่านประวัติฉบับเต็ม</a><br>
+            <a href="awards.html" class="btn btn-yellow">เกียรติประวัติและรางวัล</a><br>
+            <a href="https://youtube.com/playlist?list=PLTPY0P3WW6e1yC3pcABo6u8DtnnP3-tsy&si=nmVEol2L88ld0_BQ" target="_blank" class="btn btn-red">ฟังเพลย์ลิสต์เพลงโปรด (YouTube)</a>
+        </div>
+
+        <hr style="border-color: rgba(255,255,255,0.1); margin: 50px 0;">
+        
+        <h2>แกลเลอรี่ภาพ</h2>
+        <p style="color: #bbb; margin-bottom: -10px;">(อภัยในความไม่ชัด จนปัญญาเเก้จริงๆครับ)</p>
+        
+        <div class="slideshow-container">
+            <div class="mySlides fade">
+                <img src="photo_1.jpg" alt="Asanee-Wasan Moment 1">
+            </div>
+            
+            <div class="mySlides fade">
+                <img src="photo_2.jpg" alt="Asanee-Wasan Moment 2">
+            </div>
+            
+            <div class="mySlides fade">
+                <img src="photo_3.jpg" alt="Asanee-Wasan Moment 3">
+            </div>
+
+            <div class="mySlides fade">
+                <img src="photo_4.jpg" alt="Asanee-Wasan Moment 4">
+            </div>
+
+            <div class="mySlides fade">
+                <img src="photo_5.jpg" alt="Asanee-Wasan Moment 5">
+            </div>
+
+            <div class="mySlides fade">
+                <img src="photo_6.jpg" alt="Asanee-Wasan Moment 6">
+            </div>
+
+            <div class="mySlides fade">
+                <img src="photo_7.jpg" alt="Asanee-Wasan Moment 7">
+            </div>
+
+            <div class="mySlides fade">
+                <img src="photo_8.jpg" alt="Asanee-Wasan Moment 8">
+            </div>
+
+            <div class="mySlides fade">
+                <img src="photo_9.jpg" alt="Asanee-Wasan Moment 9">
+            </div>
+
+            <div class="mySlides fade">
+                <img src="photo_10.jpg" alt="Asanee-Wasan Moment 10">
+            </div>
+
+            <div class="mySlides fade">
+                <img src="photo_11.jpg" alt="Asanee-Wasan Moment 11">
+            </div>
+
+            <div class="mySlides fade">
+                <img src="photo_12.jpg" alt="Asanee-Wasan Moment 12">
+            </div>
+
+            <div class="mySlides fade">
+                <img src="photo_13.jpg" alt="Asanee-Wasan Moment 13">
+            </div>
+
+            <div class="mySlides fade">
+                <img src="photo_14.jpg" alt="Asanee-Wasan Moment 14">
+            </div>
+
+            <div class="mySlides fade">
+                <img src="photo_15.jpg" alt="Asanee-Wasan Moment 15">
+            </div>
+
+            <div class="mySlides fade">
+                <img src="photo_16.jpg" alt="Asanee-Wasan Moment 16">
+            </div>
+
+            <div class="mySlides fade">
+                <img src="photo_17.jpg" alt="Asanee-Wasan Moment 17">
+            </div>
+
+            <div class="mySlides fade">
+                <img src="photo_18.jpg" alt="Asanee-Wasan Moment 18">
+            </div>
+
+            <div class="mySlides fade">
+                <img src="photo_19.jpg" alt="Asanee-Wasan Moment 19">
+            </div>
+
+            <div class="mySlides fade">
+                <img src="photo_20.jpg" alt="Asanee-Wasan Moment 20">
+            </div>
+            </div>
+
+            
+
+        <hr style="border-color: rgba(255,255,255,0.1); margin: 50px 0;">
+
+        <h2>รายชื่ออัลบั้ม (คลิกเพื่อฟังได้ครับ)</h2>
+        <ul class="album-list">
+            <li onclick="window.open('https://youtube.com/playlist?list=OLAK5uy_k_HqMZYLeSXi7PKoG-DxsQAz_e_va6HLo', '_blank')">อัลบั้ม: บ้าหอบฟาง (พ.ศ. 2529)</li>
+            <li onclick="window.open('https://youtube.com/playlist?list=OLAK5uy_nwDkrA2m814LZ49TiCShrXKAlgtQlfxMQ', '_blank')">อัลบั้ม: ผักชีโรยหน้า (พ.ศ. 2530)</li>
+            <li onclick="window.open('https://youtube.com/playlist?list=OLAK5uy_lYAHdK4GM7R9C5qWncJrU5uE8sprm_r6Q', '_blank')">อัลบั้ม: กระดี่ได้น้ำ (พ.ศ. 2531)</li>
+            <li onclick="window.open('https://youtube.com/playlist?list=OLAK5uy_nrV8ZwAfkFWMKC1hXaSVeNLy4nTajTEjU', '_blank')">อัลบั้ม: ฟักทอง (พ.ศ. 2532)</li>
+            <li onclick="window.open('https://youtube.com/playlist?list=OLAK5uy_mAPRmP4w8UqURhPSZwnMplOrGpTjR9e6E', '_blank')">อัลบั้ม: สับปะรด (พ.ศ. 2533)</li>
+            <li onclick="window.open('https://youtube.com/playlist?list=OLAK5uy_mL7cdW_DvCxeW5J0t5Qhwh4-nwxWyg72E', '_blank')">อัลบั้ม: รุ้งกินน้ำ (พ.ศ. 2536)</li>
+            <li onclick="window.open('https://youtube.com/playlist?list=OLAK5uy_k_VFyoTwAErsv5wMKGkWhF_78Xr7clDLw', '_blank')">อัลบั้ม: บางอ้อ (พ.ศ. 2540)</li>
+            <li onclick="window.open('https://youtube.com/playlist?list=OLAK5uy_nvwlCAt-qYFJckfm7ASgqs1pj4qxw5-9k', '_blank')">อัลบั้ม: จินตนาการ (พ.ศ. 2545)</li>
+            <li onclick="window.open('https://youtube.com/playlist?list=OLAK5uy_mvgAlMJuaygxPD7rd3OIbHHDoXJoJtxtY', '_blank')">อัลบั้ม: เด็กเลี้ยงแกะ (พ.ศ. 2549)</li>
+        </ul>
+    </div>
+
+    <script>
+        let slideIndex = 0;
+        showSlides();
+        function showSlides() {
+            let i;
+            let slides = document.getElementsByClassName("mySlides");
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";  
+            }
+
+            slideIndex++;
+            if (slideIndex > slides.length) {slideIndex = 1}    
+            slides[slideIndex-1].style.display = "block";
+            setTimeout(showSlides, 4000);
+        }
+
+        function toggleMusic() {
+            let audio = document.getElementById("bg-music");
+            let musicBtn = document.getElementById("music-toggle");
+            
+            if (audio.paused) {
+                audio.volume = 0.1;
+                audio.play();
+                musicBtn.classList.add("playing");
+            } else {
+                audio.pause();
+                musicBtn.classList.remove("playing");
+            }
+        }
+    </script>
+    <footer style="text-align: center; padding: 40px; color: #555; font-size: 13px; border-top: 1px solid #333; margin-top: 40px;">
+        <p>เว็บไซต์นี้จัดทำขึ้นเพื่อความบันเทิงและสนับสนุนศิลปินเท่านั้น<br>
+        ไม่ได้มีเจตนาแสวงหาผลกำไรหรือละเมิดลิขสิทธิ์แต่อย่างใด</p>
+    </footer>
+</body>
+</html>
